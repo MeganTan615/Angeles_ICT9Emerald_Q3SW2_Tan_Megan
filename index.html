@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Q3 Seatwork 2</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background-color:#f5f5f5;
+font-family: Arial ;
+}
+
+.container{
+margin-top:30px;
+}
+
+h1{
+text-align:center;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h1>Product Locator</h1>
+
+<p>Find out where a product is available in the store.</p>
+
+
+<div class="card p-3">
+
+<h2>Select Product</h2>
+
+<select id="product" class="form-control">
+
+<option value="Laptop">Laptop</option>
+<option value="Keyboard">Keyboard</option>
+<option value="Mouse">Mouse</option>
+<option value="Headphones">Headphones</option>
+
+</select>
+
+<button class="btn btn-primary mt-3" onclick="locateProduct()">
+Locate Product
+</button>
+
+</div>
+
+
+<h2 class="mt-4">Product Location</h2>
+
+<table class="table table-striped">
+
+<thead class="table-dark">
+<tr>
+<th>Product</th>
+<th>Store Section</th>
+<th>Stock Status</th>
+</tr>
+</thead>
+
+<tbody id="resultTable">
+</tbody>
+
+</table>
+
+
+
+</div>
+
+
+
+<script>
+
+function locateProduct(){
+
+var product = document.getElementById("product").value;
+
+var section;
+var stock = "Available";
+
+if(product == "Laptop"){
+section = "Electronics Section";
+}
+
+else if(product == "Keyboard"){
+section = "Computer Accessories";
+}
+
+else if(product == "Mouse"){
+section = "Computer Accessories";
+}
+
+else{
+section = "Audio Section";
+}
+
+var table = document.getElementById("resultTable");
+
+var row = table.insertRow();
+
+row.insertCell(0).innerHTML = product;
+row.insertCell(1).innerHTML = section;
+row.insertCell(2).innerHTML = stock;
+
+}
+
+</script>
+
+
+</body>
+</html>
